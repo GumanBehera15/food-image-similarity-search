@@ -17,7 +17,6 @@ model = tf.keras.Sequential([embedding_layer])
 # Load embedding database
 image_embeddings = normalize(np.load("food_embeddings.npy"))
 image_paths = np.load("food_image_paths.npy")
-embeddings = image_embeddings
 
 st.title("🍽️ Food Image Recommendation System")
 
@@ -25,11 +24,6 @@ uploaded_file = st.file_uploader(
     "Upload a food image",
     type=["jpg", "jpeg", "png"]
 )
-
-def preprocess_image(img):
-    img = img.resize((224, 224))
-    img = np.array(img) / 255.0
-    return np.expand_dims(img, axis=0)
 
 def preprocess_image(img):
     img = img.resize((224, 224))
@@ -44,7 +38,7 @@ if uploaded_file is not None:
     query_emb = model.predict(img_input)
     query_emb = normalize(query_emb)
 
-    similarities = cosine_similarity(query_emb, embeddings)[0]
+    similarities = cosine_similarity(query_emb, image_embeddings)[0]
     top_indices = similarities.argsort()[-5:][::-1]
 
     st.subheader("🔍 Recommended Similar Foods")

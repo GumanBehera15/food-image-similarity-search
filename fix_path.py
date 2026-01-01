@@ -11,5 +11,3 @@ for p in old_paths:
     new_paths.append(new_path)
 
 np.save("food_image_paths.npy", np.array(new_paths))
-
-print("✅ Paths fixed successfully")
